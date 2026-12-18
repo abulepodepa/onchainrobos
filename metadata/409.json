@@ -1,0 +1,48 @@
+{
+ "name": "Onchain Robos #409",
+ "description": "Onchain Robos \u2014 5,555 pixel punks on Robinhood Chain. Each bust is generated from 16 trait layers (head, skin, hair, eyes, eyewear, mask, headwear, ears, neck, torso, background) across five rarity tiers. Standard paid mint: 0.0002 ETH, max 20 per transaction.",
+ "image": "https://abulepodepa.github.io/onchainrobos/img/tokens/409.png",
+ "external_url": "https://abulepodepa.github.io/onchainrobos",
+ "attributes": [
+  {
+   "trait_type": "Tier",
+   "value": "Rare"
+  },
+  {
+   "trait_type": "Head",
+   "value": "Narrow"
+  },
+  {
+   "trait_type": "Skin",
+   "value": "#a97bb5"
+  },
+  {
+   "trait_type": "Hair",
+   "value": "Mohawk"
+  },
+  {
+   "trait_type": "Hair Color",
+   "value": "#9b6bff"
+  },
+  {
+   "trait_type": "Eyes",
+   "value": "Angry"
+  },
+  {
+   "trait_type": "Mouth",
+   "value": "Flat"
+  },
+  {
+   "trait_type": "Torso",
+   "value": "Bare"
+  },
+  {
+   "trait_type": "Background",
+   "value": "Sun"
+  },
+  {
+   "trait_type": "Neon",
+   "value": "#ff2e88"
+  }
+ ]
+}

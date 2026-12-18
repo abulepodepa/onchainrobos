@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Onchain Robos — 5,555 pixel punks on Robinhood Chain</title>
+<meta name="description" content="Onchain Robos: 5,555 pixel-art punks on Robinhood Chain. 0.0002 ETH, max 20 per transaction, metadata on-chain-ready." />
+<meta property="og:title" content="Onchain Robos" />
+<meta property="og:image" content="/img/hero.png" />
+<link rel="icon" href="/img/logo.png" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/img/logo.png" alt="" />ONCHAIN ROBOS</a>
+    <a class="link" href="/">Home</a>
+    <a class="link" href="/mint.html">Mint</a>
+    <a class="link" href="/gallery.html">Gallery</a>
+    <span class="spacer"></span>
+    <button id="connect">CONNECT</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border:0;padding-top:56px">
+    <div>
+      <h1>5,555 punks.<br /><span>On-chain. On Robinhood.</span></h1>
+      <p class="lead">
+        Onchain Robos is a pixel-art collection of 5,555 unique busts generated from 16 trait
+        layers — crowns, laser eyes, gas masks, chains and nine background scenes. Standard paid
+        mint, no whitelist games, no hidden allocation.
+      </p>
+      <a class="btn primary" href="/mint.html" style="display:inline-block">MINT — 0.0002 ETH</a>
+      <div class="stats">
+        <div class="stat"><div class="k">Supply</div><div class="v" id="supply">—</div></div>
+        <div class="stat"><div class="k">Price</div><div class="v" id="price">0.0002 ETH</div></div>
+        <div class="stat"><div class="k">Max / tx</div><div class="v">20</div></div>
+        <div class="stat"><div class="k">Chain</div><div class="v">Robinhood 4663</div></div>
+      </div>
+    </div>
+    <img class="art" src="/img/hero.png" alt="Onchain Robos sample busts" />
+  </section>
+
+  <section>
+    <h2>Rarity</h2>
+    <div class="tiers">
+      <div class="tier"><div class="name" style="color:#9696a0">Common</div><div class="n">2,500 · 45.0%</div><div class="bar"><i style="width:100%;background:#9696a0"></i></div></div>
+      <div class="tier"><div class="name" style="color:#50dc8c">Uncommon</div><div class="n">1,500 · 27.0%</div><div class="bar"><i style="width:60%;background:#50dc8c"></i></div></div>
+      <div class="tier"><div class="name" style="color:#50a0ff">Rare</div><div class="n">900 · 16.2%</div><div class="bar"><i style="width:36%;background:#50a0ff"></i></div></div>
+      <div class="tier"><div class="name" style="color:#b45aff">Epic</div><div class="n">500 · 9.0%</div><div class="bar"><i style="width:20%;background:#b45aff"></i></div></div>
+      <div class="tier"><div class="name" style="color:#f5c21a">Legendary</div><div class="n">155 · 2.8%</div><div class="bar"><i style="width:6.2%;background:#f5c21a"></i></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Traits</h2>
+    <div class="samples">
+      <img src="/img/tokens/33.png" alt="Legendary sample" />
+      <img src="/img/tokens/12.png" alt="Epic sample" />
+      <img src="/img/tokens/4.png" alt="Rare sample" />
+      <img src="/img/tokens/1.png" alt="Common sample" />
+      <img src="/img/tokens/2.png" alt="Common sample" />
+      <img src="/img/tokens/3.png" alt="Common sample" />
+    </div>
+    <table style="margin-top:18px">
+      <tr><th>Layer</th><th>Options</th></tr>
+      <tr><td>Head</td><td>Square · Wide · Tall · Narrow · Jaw</td></tr>
+      <tr><td>Eyes</td><td>Dots · Sleepy · Angry · Closed · Cyber · <b>Laser</b> (Epic+)</td></tr>
+      <tr><td>Eyewear</td><td>Round · Square · Monocle · 3D · VR</td></tr>
+      <tr><td>Mask</td><td>Surgical · Neon · Scarf · Gas · Oni</td></tr>
+      <tr><td>Headwear</td><td>Bandana · Visor · <b>Crown</b> · Halo (Legendary)</td></tr>
+      <tr><td>Ears</td><td>Stud · Hoop · Gauge · Multi</td></tr>
+      <tr><td>Neck</td><td>Chain · Pendant · Pearls · Choker · Dog Tag</td></tr>
+      <tr><td>Torso</td><td>Tee · Hoodie · Suit · Leather · Tank · Trench · Robot · Bare</td></tr>
+      <tr><td>Background</td><td>Solid · Scan · Grid · Glow · Sun · Circuit · Vapor · Aurora · City</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Mint</h2>
+    <div class="mint-grid">
+      <div class="card">
+        <h3>Standard paid mint</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 6px">
+          One transaction, no proof-of-work. Pay 0.0002 ETH per punk, up to 20 per transaction.
+          Minted tokens resolve metadata immediately (no reveal delay).
+        </p>
+        <div class="counter">
+          <button id="minus">−</button>
+          <input id="count" type="number" value="1" min="1" max="20" />
+          <button id="plus">+</button>
+          <button data-max>MAX</button>
+        </div>
+        <div id="quote">0.0002 ETH for 1 punk</div>
+        <button id="mintBtn" class="btn primary" style="width:100%;margin-top:12px">MINT</button>
+        <div id="status"></div>
+      </div>
+      <div class="card">
+        <h3>Contract</h3>
+        <table>
+          <tr><td>Collection</td><td>Onchain Robos</td></tr>
+          <tr><td>Symbol</td><td>ROBO</td></tr>
+          <tr><td>Supply</td><td>5,555</td></tr>
+          <tr><td>Price</td><td>0.0002 ETH</td></tr>
+          <tr><td>Max per tx</td><td>20</td></tr>
+          <tr><td>Royalty</td><td>5% (ERC-2981)</td></tr>
+          <tr><td>Network</td><td>Robinhood Chain · 4663</td></tr>
+        </table>
+        <div class="notice" style="margin-top:14px">
+          Contract address appears here the moment it is deployed. Until then the mint button
+          reports “not deployed” — no fake numbers.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <table>
+      <tr><td style="width:34%">Is this a copy of another collection?</td><td>No. Every sprite is generated from primitives in our own renderer — original silhouettes, palette and trait set.</td></tr>
+      <tr><td>When does metadata resolve?</td><td>Instantly. <code>tokenURI</code> points at static JSON, so marketplaces show art on mint — no reveal phase.</td></tr>
+      <tr><td>Where does mint ETH go?</td><td>100% to the treasury wallet via <code>withdraw()</code>. There is no holder-vault split on this contract.</td></tr>
+      <tr><td>Can the owner mint for free?</td><td>Yes, <code>ownerMint()</code>, capped by the same 5,555 supply — it cannot exceed the collection size.</td></tr>
+      <tr><td>Wallet connect fails?</td><td>Switch the wallet to Robinhood Chain (4663); the site also offers to add it automatically.</td></tr>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Onchain Robos</span>
+    <a href="https://robin.etherscan.io" target="_blank" rel="noopener">Explorer</a>
+    <a id="openseaSlot" hidden href="#">OpenSea</a>
+    <span class="spacer"></span>
+    <span>Robinhood Chain · 4663</span>
+  </div>
+</footer>
+
+<script src="/js/vendor/ethers.umd.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
