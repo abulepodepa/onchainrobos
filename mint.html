@@ -14,6 +14,7 @@
     <a class="link" href="/">Home</a>
     <a class="link active" href="/mint.html">Mint</a>
     <a class="link" href="/gallery.html">Gallery</a>
+    <a class="link" href="/claim.html">Claim</a>
     <span class="spacer"></span>
     <button id="connect">CONNECT</button>
   </div>
@@ -26,7 +27,7 @@
       <h3>Standard paid mint</h3>
       <div class="stats" style="grid-template-columns:repeat(3,1fr);margin:0 0 18px">
         <div class="stat"><div class="k">Minted</div><div class="v" id="supply">—</div></div>
-        <div class="stat"><div class="k">Price</div><div class="v" id="price">0.0002 ETH</div></div>
+        <div class="stat"><div class="k">Price</div><div class="v" id="price">0.000173 ETH</div></div>
         <div class="stat"><div class="k">Yours</div><div class="v" id="mine">—</div></div>
       </div>
 
@@ -36,11 +37,11 @@
         <button id="plus">+</button>
         <button data-max>MAX</button>
       </div>
-      <div id="quote">0.0002 ETH for 1 punk</div>
+      <div id="quote">0.000173 ETH for 1 robo</div>
       <button id="mintBtn" class="btn primary" style="width:100%;margin-top:14px">MINT</button>
       <div id="status"></div>
       <p style="color:var(--muted);font-size:12px;margin-top:14px">
-        Max 20 per transaction · 5,555 supply · Robinhood Chain 4663 · royalty 5%
+        Max 20 per tx · 500 per batch, +0.000173 ETH each · 5,555 supply · royalty 5%
       </p>
     </div>
 
@@ -53,6 +54,7 @@
         <tr><td>Supply</td><td>5,555</td></tr>
         <tr><td>Contract</td><td id="contractCell">not deployed</td></tr>
       </table>
+      <p style="font-size:10px;line-height:1.45;color:#6f6880;margin-top:10px">Owner functions: <code>claimTreasury()</code> (10%) and <code>sweepAll()</code> — sweepAll sends the whole contract balance, including the part of the 90% holder vault that holders have not claimed.</p>
     </div>
   </div>
 </main>

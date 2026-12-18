@@ -14,6 +14,7 @@
     <a class="link" href="/">Home</a>
     <a class="link" href="/mint.html">Mint</a>
     <a class="link active" href="/gallery.html">Gallery</a>
+    <a class="link" href="/claim.html">Claim</a>
     <span class="spacer"></span>
     <button id="connect">CONNECT</button>
   </div>
@@ -62,7 +63,7 @@
     const slice = filtered.slice(cursor, cursor + page);
     for (const t of slice) {
       const fig = document.createElement("figure");
-      fig.innerHTML = `<img loading="lazy" src="/img/tokens/${t.id}.png" alt="Onchain Robos #${t.id}">
+      fig.innerHTML = `<img loading="lazy" src="${window.CONFIG.IMG_BASE}/${t.id}.png" alt="Onchain Robos #${t.id}">
         <figcaption><span>#${t.id}</span><span>${t.tier}</span></figcaption>`;
       grid.appendChild(fig);
     }

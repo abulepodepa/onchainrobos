@@ -110,7 +110,7 @@
     const q = $("quote");
     if (!q) return;
     const total = (parseFloat(C.PRICE) * count()).toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
-    q.textContent = total + " ETH for " + count() + " punk" + (count() > 1 ? "s" : "");
+    q.textContent = total + " ETH for " + count() + " robo" + (count() > 1 ? "s" : "");
   }
 
   async function mint() {
@@ -133,7 +133,7 @@
       setStatus("Transaction sent: " + short(tx.hash), "ok");
       btn.textContent = "Mining…";
       await tx.wait();
-      setStatus("Minted " + n + " NeonPunky. Transaction " + short(tx.hash), "ok");
+      setStatus("Minted " + n + " Onchain Robos. Transaction " + short(tx.hash), "ok");
       await refresh();
     } catch (e) {
       setStatus((e && (e.shortMessage || e.reason || e.message)) || "Mint failed", "err");

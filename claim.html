@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Claim — Onchain Robos</title>
+<link rel="icon" href="/img/logo.png" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/img/logo.png" alt="" />ONCHAIN ROBOS</a>
+    <a class="link" href="/">Home</a>
+    <a class="link" href="/mint.html">Mint</a>
+    <a class="link" href="/gallery.html">Gallery</a>
+    <a class="link active" href="/claim.html">Claim</a>
+    <span class="spacer"></span>
+    <button id="connect">CONNECT</button>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:40px">
+  <h2>Claim holder rewards</h2>
+  <div class="mint-grid">
+    <div class="card">
+      <h3>Your share of the 90% vault</h3>
+      <p style="color:var(--muted);font-size:13px;margin:0 0 14px">
+        Enter the token IDs you own (comma or space separated). The contract pays the vault share
+        accrued to each token; the treasury keeps the other 10%.
+      </p>
+      <input id="ids" placeholder="1, 2, 33, 155" style="width:100%;height:42px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;font-family:inherit;padding:0 10px" />
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button id="checkBtn">CHECK</button>
+        <button id="claimBtn" class="btn primary" style="flex:1">CLAIM</button>
+      </div>
+      <div id="status"></div>
+    </div>
+
+    <div class="card">
+      <h3>Contract state</h3>
+      <table>
+        <tr><td>Holder vault (claimable)</td><td id="vaultAvail">—</td></tr>
+        <tr><td>Paid to holders so far</td><td id="paidOut">—</td></tr>
+        <tr><td>Treasury pending</td><td id="treasury">—</td></tr>
+        <tr><td>Supply</td><td id="supply">—</td></tr>
+      </table>
+      <p style="font-size:10px;line-height:1.45;color:#6f6880;margin-top:10px">Owner functions: <code>claimTreasury()</code> (10%) and <code>sweepAll()</code> — sweepAll sends the whole contract balance, including the part of the 90% holder vault that holders have not claimed.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Onchain Robos</span>
+    <a href="https://robin.etherscan.io" target="_blank" rel="noopener">Explorer</a>
+    <span class="spacer"></span>
+    <span>Robinhood Chain · 4663</span>
+  </div>
+</footer>
+
+<script src="/js/vendor/ethers.umd.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/app.js"></script>
+<script>
+(function () {
+  const C = window.CONFIG;
+  const ABI = [
+    "function pending(uint256) view returns (uint256)",
+    "function claim(uint256[] ids)",
+    "function vaultAvailable() view returns (uint256)",
+    "function yieldPaidTotal() view returns (uint256)",
+    "function treasuryBalance() view returns (uint256)",
+    "function totalSupply() view returns (uint256)",
+  ];
+  let provider, signer, account;
+  const $ = (id) => document.getElementById(id);
+  const eth = (w) => (Number(ethers.formatEther(w))).toFixed(8).replace(/0+$/, "").replace(/\.$/, "");
+  const parse = () => ($("ids").value || "").split(/[^0-9]+/).filter(Boolean).map(Number).filter((n) => n > 0 && n <= 5555);
+
+  function status(msg, kind) { $("status").textContent = msg || ""; $("status").dataset.kind = kind || ""; }
+
+  async function ensureChain() {
+    const hex = "0x" + C.CHAIN_ID.toString(16);
+    try { await ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] }); }
+    catch (e) {
+      if (e.code === 4902) await ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: hex, chainName: C.CHAIN_NAME, nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: [C.RPC], blockExplorerUrls: [C.EXPLORER] }] });
+      else throw e;
+    }
+  }
+
+  async function connect() {
+    if (!window.ethereum) { status("No wallet found.", "err"); return; }
+    try {
+      await ensureChain();
+      const acc = await ethereum.request({ method: "eth_requestAccounts" });
+      account = acc[0];
+      provider = new ethers.BrowserProvider(ethereum, "any");
+      signer = await provider.getSigner();
+      $("connect").textContent = account.slice(0, 6) + "…" + account.slice(-4);
+      await refresh(); status("Connected", "ok");
+    } catch (e) { status(e.shortMessage || e.message, "err"); }
+  }
+
+  async function refresh() {
+    if (!C.CONTRACT) { status("Contract is not deployed yet.", "err"); return; }
+    const c = new ethers.Contract(C.CONTRACT, ABI, signer || new ethers.JsonRpcProvider(C.RPC, C.CHAIN_ID, { staticNetwork: true }));
+    try {
+      const [v, p, t, s] = await Promise.all([c.vaultAvailable(), c.yieldPaidTotal(), c.treasuryBalance(), c.totalSupply()]);
+      $("vaultAvail").textContent = eth(v) + " ETH";
+      $("paidOut").textContent = eth(p) + " ETH";
+      $("treasury").textContent = eth(t) + " ETH";
+      $("supply").textContent = Number(s).toLocaleString();
+    } catch (e) { status("read error: " + (e.shortMessage || e.message), "err"); }
+  }
+
+  async function check() {
+    if (!C.CONTRACT) { status("Contract is not deployed yet.", "err"); return; }
+    const ids = parse();
+    if (!ids.length) { status("Enter at least one token id.", "err"); return; }
+    const c = new ethers.Contract(C.CONTRACT, ABI, signer || provider);
+    let total = 0n;
+    for (const id of ids) {
+      try { total += await c.pending(id); } catch (e) {}
+    }
+    status(ids.length + " token(s) → " + eth(total) + " ETH claimable", "ok");
+  }
+
+  async function claim() {
+    if (!C.CONTRACT) { status("Contract is not deployed yet.", "err"); return; }
+    if (!signer) { await connect(); if (!signer) return; }
+    const ids = parse();
+    if (!ids.length) { status("Enter at least one token id.", "err"); return; }
+    try {
+      $("claimBtn").disabled = true; $("claimBtn").textContent = "Confirm…";
+      const c = new ethers.Contract(C.CONTRACT, ABI, signer);
+      const tx = await c.claim(ids);
+      status("Sent " + tx.hash.slice(0, 10) + "…", "ok");
+      await tx.wait();
+      status("Claimed. " + tx.hash.slice(0, 10) + "…", "ok");
+      await refresh();
+    } catch (e) { status(e.shortMessage || e.reason || e.message, "err"); }
+    finally { $("claimBtn").disabled = false; $("claimBtn").textContent = "CLAIM"; }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    $("connect").addEventListener("click", connect);
+    $("checkBtn").addEventListener("click", check);
+    $("claimBtn").addEventListener("click", claim);
+    refresh();
+  });
+})();
+</script>
+</body>
+</html>
