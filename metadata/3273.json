@@ -1,6 +1,6 @@
 {
  "name": "Onchain Robos #3273",
- "description": "Onchain Robos \u2014 5,555 pixel robos on Robinhood Chain. Each bust is generated from 16 trait layers (head, skin, hair, eyes, eyewear, mask, headwear, ears, neck, torso, background) across five rarity tiers. Standard paid mint: 0.0002 ETH, max 20 per transaction.",
+ "description": "Onchain Robos \u2014 5,555 pixel robos on Robinhood Chain. Each bust is generated from 16 trait layers (head, skin, hair, eyes, eyewear, mask, headwear, ears, neck, torso, background) across five rarity tiers. Standard paid mint: 0.0002 ETH, max 100 per transaction.",
  "image": "https://abulepodepa.github.io/onchainrobos/img/tokens/3273.png",
  "external_url": "https://abulepodepa.github.io/onchainrobos",
  "attributes": [

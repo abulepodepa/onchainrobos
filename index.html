@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Onchain Robos — 5,555 pixel robos on Robinhood Chain</title>
-<meta name="description" content="Onchain Robos: 5,555 pixel-art robos on Robinhood Chain. 0.0002 ETH, max 20 per transaction, metadata on-chain-ready." />
+<meta name="description" content="Onchain Robos: 5,555 pixel-art robos on Robinhood Chain. 0.0002 ETH, max 100 per transaction, metadata on-chain-ready." />
 <meta property="og:title" content="Onchain Robos" />
 <meta property="og:image" content="/img/hero.png" />
 <link rel="icon" href="/img/logo.png" />
@@ -36,7 +36,7 @@
       <div class="stats">
         <div class="stat"><div class="k">Supply</div><div class="v" id="supply">—</div></div>
         <div class="stat"><div class="k">Price</div><div class="v" id="price">0.000173 ETH</div></div>
-        <div class="stat"><div class="k">Max / tx</div><div class="v">20</div></div>
+        <div class="stat"><div class="k">Max / tx</div><div class="v">100</div></div>
         <div class="stat"><div class="k">Chain</div><div class="v">Robinhood 4663</div></div>
       </div>
       <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-top:12px">
@@ -88,12 +88,12 @@
       <div class="card">
         <h3>Standard paid mint</h3>
         <p style="color:var(--muted);font-size:13px;margin:0 0 6px">
-          One transaction, no proof-of-work. Price starts at 0.000173 ETH (~$0.25) and rises by the same amount every 500 minted. Max 20 per transaction.
+          One transaction, no proof-of-work. Price starts at 0.000173 ETH (~$0.25) and rises by the same amount every 500 minted. Max 100 per transaction.
           Minted tokens resolve metadata immediately (no reveal delay).
         </p>
         <div class="counter">
           <button id="minus">−</button>
-          <input id="count" type="number" value="1" min="1" max="20" />
+          <input id="count" type="number" value="1" min="1" max="100" />
           <button id="plus">+</button>
           <button data-max>MAX</button>
         </div>
@@ -109,7 +109,7 @@
           <tr><td>Supply</td><td>5,555</td></tr>
           <tr><td>Batch</td><td>500 tokens · +0.000173 ETH each</td></tr>
           <tr><td>Price</td><td>0.000173 ETH (batch 1)</td></tr>
-          <tr><td>Max per tx</td><td>20</td></tr>
+          <tr><td>Max per tx</td><td>100</td></tr>
           <tr><td>Royalty</td><td>5% (ERC-2981)</td></tr>
           <tr><td>Network</td><td>Robinhood Chain · 4663</td></tr>
         </table>
